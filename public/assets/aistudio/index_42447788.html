@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thiệp mời kỷ yếu — Thiều Quỳnh Trang</title>
+  <style>
+    :root {
+      --bg-cream: #fff7fa;
+      --pink-100: #ffe6ef;
+      --pink-200: #ffc8dc;
+      --pink-300: #f79ec0;
+      --rose-500: #d95b8c;
+      --rose-600: #b83f6f;
+      --ink: #4a2434;
+      --muted: #7c4d62;
+      --card: rgba(255, 255, 255, 0.92);
+      --border: rgba(217, 91, 140, 0.24);
+      --shadow: 0 18px 45px rgba(184, 63, 111, 0.14);
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+      color: var(--ink);
+      background-color: var(--bg-cream);
+      background-image:
+        linear-gradient(45deg, rgba(255, 200, 220, 0.32) 25%, transparent 25%),
+        linear-gradient(-45deg, rgba(255, 200, 220, 0.32) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, rgba(255, 200, 220, 0.32) 75%),
+        linear-gradient(-45deg, transparent 75%, rgba(255, 200, 220, 0.32) 75%);
+      background-size: 36px 36px;
+      background-position: 0 0, 0 18px, 18px -18px, -18px 0;
+      min-height: 100vh;
+    }
+
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      padding: 10px 14px;
+      background: rgba(255, 245, 249, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--ink);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); background: var(--pink-100); }
+    .btn.primary {
+      background: linear-gradient(135deg, #f38ab3, #d95b8c);
+      color: #fff;
+      border: none;
+    }
+
+    .container {
+      max-width: 680px;
+      margin: 28px auto 64px;
+      padding: 0 16px;
+    }
+
+    .card {
+      position: relative;
+      background: var(--card);
+      border: 2px dashed rgba(217, 91, 140, 0.35);
+      border-radius: 28px;
+      padding: 34px 26px;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    .bow-svg {
+      width: 84px;
+      height: auto;
+      display: block;
+      margin: 0 auto 10px;
+    }
+
+    .kicker {
+      font-size: 12px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--rose-500);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      margin: 6px 0 18px;
+      font-size: clamp(30px, 6vw, 44px);
+      color: var(--rose-600);
+      font-weight: 800;
+    }
+
+    .avatar-wrap {
+      width: 146px;
+      height: 184px;
+      margin: 0 auto 22px;
+      border-radius: 999px;
+      padding: 6px;
+      background: linear-gradient(180deg, #fff, #ffd4e4);
+      border: 3px solid var(--pink-300);
+      box-shadow: 0 10px 24px rgba(217, 91, 140, 0.18);
+      position: relative;
+      overflow: hidden;
+    }
+    .avatar-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 999px;
+      display: block;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      text-align: left;
+      margin: 18px 0 22px;
+    }
+    .info-box {
+      background: #fff9fb;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px 16px;
+    }
+    .info-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--rose-500);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 4px;
+    }
+    .info-value {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .map-link {
+      display: inline-block;
+      margin-top: 8px;
+      font-size: 13px;
+      color: var(--rose-600);
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .map-link:hover { text-decoration: underline; }
+
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin: 18px 0 24px;
+    }
+    .cd-item {
+      background: var(--pink-100);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 6px;
+    }
+    .cd-num { font-size: 22px; font-weight: 800; color: var(--rose-600); }
+    .cd-lbl { font-size: 11px; color: var(--muted); font-weight: 600; }
+
+    .rsvp-section {
+      margin-top: 24px;
+      padding-top: 22px;
+      border-top: 1px dashed var(--border);
+      text-align: left;
+    }
+    .rsvp-section h2 {
+      margin: 0 0 12px;
+      font-size: 20px;
+      color: var(--rose-600);
+      text-align: center;
+    }
+    .field { margin-bottom: 12px; }
+    .field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 5px;
+      color: var(--ink);
+    }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 14px;
+      color: var(--ink);
+    }
+    .muted-note {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 6px;
+      text-align: center;
+    }
+    .thank-you {
+      display: none;
+      background: #fff0f6;
+      border: 1px solid var(--pink-300);
+      border-radius: 18px;
+      padding: 20px;
+      text-align: center;
+      color: var(--rose-600);
+      font-weight: 700;
+    }
+
+    .owner-panel {
+      display: none;
+      margin-top: 22px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px;
+      text-align: left;
+    }
+    .owner-panel.open { display: block; }
+    .guestbook-item {
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: #fff7fa;
+      border: 1px solid var(--border);
+      margin-bottom: 8px;
+      font-size: 13px;
+    }
+
+    body.friend-mode .owner-only { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <button class="btn" id="musicBtn" type="button">♪ Hộp nhạc: Tắt</button>
+    <button class="btn owner-only" id="toggleEditBtn" type="button">✏️ Tùy chỉnh</button>
+    <button class="btn owner-only" id="toggleGuestbookBtn" type="button">💌 Lưu bút đã nhận</button>
+    <button class="btn owner-only" id="downloadFriendBtn" type="button">⬇️ Tải bản gửi bạn</button>
+    <button class="btn primary" id="copyFriendLinkBtn" type="button">🔗 Copy link bạn bè</button>
+  </div>
+
+  <main class="container">
+    <section class="card">
+      <svg class="bow-svg" viewBox="0 0 120 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M52 32C32 10 10 14 12 32C14 50 36 52 52 32Z" fill="#f79ec0" stroke="#d95b8c" stroke-width="2.5"/>
+        <path d="M68 32C88 10 110 14 108 32C106 50 84 52 68 32Z" fill="#f79ec0" stroke="#d95b8c" stroke-width="2.5"/>
+        <path d="M54 36L38 60L48 58L60 40L72 58L82 60L66 36Z" fill="#f38ab3" stroke="#d95b8c" stroke-width="2"/>
+        <rect x="52" y="23" width="16" height="18" rx="7" fill="#d95b8c"/>
+      </svg>
+
+      <div class="kicker">Coquette Graduation Invitation</div>
+      <h1 id="displayName">Thiều Quỳnh Trang</h1>
+
+      <div class="avatar-wrap">
+        <img id="avatarImg" alt="Ảnh kỷ yếu Thiều Quỳnh Trang" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='380' viewBox='0 0 300 380'><rect width='300' height='380' fill='%23ffe6ef'/><circle cx='150' cy='140' r='56' fill='%23f79ec0' opacity='0.55'/><path d='M60 330c0-55 40-95 90-95s90 40 90 95' fill='%23f38ab3' opacity='0.55'/><text x='150' y='356' text-anchor='middle' font-family='sans-serif' font-size='16' fill='%23b83f6f'>Coquette Yearbook</text></svg>" />
+      </div>
+
+      <div class="info-grid">
+        <div class="info-box">
+          <div class="info-label">Khung giờ chụp ảnh</div>
+          <div class="info-value" id="displayTime">9h-10h30, 11h30-13h30</div>
+        </div>
+        <div class="info-box">
+          <div class="info-label">Địa điểm</div>
+          <div class="info-value" id="displayPlace">THPT Quang Trung - Đống Đa (178 đường Láng, Đống Đa, HN)</div>
+          <a class="map-link" id="mapLink" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&query=THPT+Quang+Trung+-+%C4%90%E1%BB%91ng+%C4%90a+178+%C4%91%C6%B0%E1%BB%9Dng+L%C3%A1ng+H%C3%A0+N%E1%BB%99i">Mở Google Maps →</a>
+        </div>
+      </div>
+
+      <div class="countdown" aria-label="Đếm ngược">
+        <div class="cd-item"><div class="cd-num" id="cdDays">00</div><div class="cd-lbl">Ngày</div></div>
+        <div class="cd-item"><div class="cd-num" id="cdHours">00</div><div class="cd-lbl">Giờ</div></div>
+        <div class="cd-item"><div class="cd-num" id="cdMins">00</div><div class="cd-lbl">Phút</div></div>
+        <div class="cd-item"><div class="cd-num" id="cdSecs">00</div><div class="cd-lbl">Giây</div></div>
+      </div>
+
+      <section class="rsvp-section" id="rsvpSection">
+        <h2>Xác nhận tham dự & Lưu bút</h2>
+        <form id="rsvpForm">
+          <div class="field">
+            <label for="guestName">Tên của bạn *</label>
+            <input id="guestName" name="guestName" type="text" required placeholder="Nhập tên để gửi xác nhận..." />
+          </div>
+          <div class="field">
+            <label for="attendance">Tham dự khung giờ nào?</label>
+            <select id="attendance" name="attendance">
+              <option value="9h-10h30">9h-10h30</option>
+              <option value="11h30-13h30">11h30-13h30</option>
+              <option value="Cả hai khung giờ">Cả hai khung giờ</option>
+              <option value="Tiếc quá mình bận">Tiếc quá mình bận</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="wishText">Lời chúc lưu bút (Không bắt buộc)</label>
+            <textarea id="wishText" name="wishText" rows="3" placeholder="Viết vài lời chúc cho Trang nhé..."></textarea>
+          </div>
+          <button class="btn primary" style="width:100%" type="submit">Gửi xác nhận</button>
+          <p class="muted-note">Sau khi gửi, phần lưu bút sẽ tự khóa lại để giữ riêng tư.</p>
+        </form>
+        <div class="thank-you" id="thankYouBox">
+          Cảm ơn bạn đã gửi xác nhận! Lưu bút của bạn đã được ghi nhận và khóa chế độ xem danh sách.
+        </div>
+      </section>
+
+      <section class="owner-panel owner-only" id="editPanel">
+        <h3 style="margin:0 0 10px;color:var(--rose-600)">Tùy chỉnh nhanh</h3>
+        <div class="field">
+          <label for="editName">Tên</label>
+          <input id="editName" type="text" value="Thiều Quỳnh Trang" />
+        </div>
+        <div class="field">
+          <label for="editTime">Thời gian</label>
+          <input id="editTime" type="text" value="9h-10h30, 11h30-13h30" />
+        </div>
+        <div class="field">
+          <label for="editPlace">Địa điểm</label>
+          <input id="editPlace" type="text" value="THPT Quang Trung - Đống Đa (178 đường Láng, Đống Đa, HN)" />
+        </div>
+        <div class="field">
+          <label for="editAvatar">Tải ảnh đại diện</label>
+          <input id="editAvatar" type="file" accept="image/*" />
+        </div>
+        <button class="btn primary" id="saveEditBtn" type="button">Lưu thay đổi</button>
+      </section>
+
+      <section class="owner-panel owner-only" id="guestbookPanel">
+        <h3 style="margin:0 0 10px;color:var(--rose-600)">Lưu bút đã lưu trên trình duyệt này</h3>
+        <div id="guestbookList"></div>
+      </section>
+    </section>
+  </main>
+
+  <script>
+    const STORAGE_KEY = "qtrang_yearbook_guestbook_v1";
+    const SUBMITTED_KEY = "qtrang_yearbook_submitted_v1";
+
+    const params = new URLSearchParams(window.location.search);
+    const isFriendView = params.get("view") === "friend" || window.location.hash === "#friend";
+    if (isFriendView) document.body.classList.add("friend-mode");
+
+    const form = document.getElementById("rsvpForm");
+    const thankYouBox = document.getElementById("thankYouBox");
+    if (localStorage.getItem(SUBMITTED_KEY) === "1") {
+      form.style.display = "none";
+      thankYouBox.style.display = "block";
+    }
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const entry = {
+        name: document.getElementById("guestName").value.trim(),
+        attendance: document.getElementById("attendance").value,
+        wish: document.getElementById("wishText").value.trim(),
+        at: new Date().toLocaleString("vi-VN")
+      };
+      const list = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      list.unshift(entry);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+      localStorage.setItem(SUBMITTED_KEY, "1");
+      form.style.display = "none";
+      thankYouBox.style.display = "block";
+      renderGuestbook();
+    });
+
+    function renderGuestbook() {
+      const box = document.getElementById("guestbookList");
+      if (!box) return;
+      const list = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      if (!list.length) {
+        box.innerHTML = "<p class='muted-note'>Chưa có lưu bút nào.</p>";
+        return;
+      }
+      box.innerHTML = list.map(item => `
+        <div class="guestbook-item">
+          <strong>${escapeHtml(item.name)}</strong> · <span>${escapeHtml(item.attendance)}</span><br/>
+          ${item.wish ? `<em>"${escapeHtml(item.wish)}"</em><br/>` : ""}
+          <small style="color:#7c4d62">${escapeHtml(item.at)}</small>
+        </div>
+      `).join("");
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+    }
+
+    const editPanel = document.getElementById("editPanel");
+    const guestbookPanel = document.getElementById("guestbookPanel");
+    document.getElementById("toggleEditBtn")?.addEventListener("click", () => {
+      editPanel.classList.toggle("open");
+      guestbookPanel.classList.remove("open");
+    });
+    document.getElementById("toggleGuestbookBtn")?.addEventListener("click", () => {
+      renderGuestbook();
+      guestbookPanel.classList.toggle("open");
+      editPanel.classList.remove("open");
+    });
+
+    document.getElementById("saveEditBtn")?.addEventListener("click", () => {
+      const name = document.getElementById("editName").value.trim() || "Thiều Quỳnh Trang";
+      const time = document.getElementById("editTime").value.trim() || "9h-10h30, 11h30-13h30";
+      const place = document.getElementById("editPlace").value.trim() || "THPT Quang Trung - Đống Đa (178 đường Láng, Đống Đa, HN)";
+      document.getElementById("displayName").textContent = name;
+      document.getElementById("displayTime").textContent = time;
+      document.getElementById("displayPlace").textContent = place;
+      document.getElementById("mapLink").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(place);
+      const file = document.getElementById("editAvatar").files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = () => { document.getElementById("avatarImg").src = reader.result; };
+        reader.readAsDataURL(file);
+      }
+      editPanel.classList.remove("open");
+    });
+
+    document.getElementById("downloadFriendBtn")?.addEventListener("click", () => {
+      const clone = document.documentElement.cloneNode(true);
+      clone.querySelectorAll(".owner-only").forEach(el => el.remove());
+      const blob = new Blob(["<!DOCTYPE html>
+" + clone.outerHTML], { type: "text/html;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "index.html";
+      a.click();
+      URL.revokeObjectURL(a.href);
+    });
+
+    document.getElementById("copyFriendLinkBtn")?.addEventListener("click", async () => {
+      const url = new URL(window.location.href);
+      url.searchParams.set("view", "friend");
+      try {
+        await navigator.clipboard.writeText(url.toString());
+        alert("Đã sao chép link bản bạn bè!");
+      } catch {
+        prompt("Sao chép link bản bạn bè:", url.toString());
+      }
+    });
+
+    let audioCtx, timerId, playing = false;
+    const notes = [523.25, 659.25, 783.99, 659.25, 587.33, 698.46, 880.0, 783.99];
+    document.getElementById("musicBtn").addEventListener("click", () => {
+      const btn = document.getElementById("musicBtn");
+      if (!playing) {
+        audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+        let i = 0;
+        const playNote = () => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "sine";
+          osc.frequency.value = notes[i % notes.length];
+          gain.gain.setValueAtTime(0.04, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.55);
+          osc.connect(gain); gain.connect(audioCtx.destination);
+          osc.start(); osc.stop(audioCtx.currentTime + 0.6);
+          i++;
+        };
+        playNote();
+        timerId = setInterval(playNote, 650);
+        playing = true;
+        btn.textContent = "♪ Hộp nhạc: Bật";
+      } else {
+        clearInterval(timerId);
+        playing = false;
+        btn.textContent = "♪ Hộp nhạc: Tắt";
+      }
+    });
+
+    const target = new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDate() + 7, 9, 0, 0).getTime();
+    function tick() {
+      const diff = Math.max(0, target - Date.now());
+      document.getElementById("cdDays").textContent = String(Math.floor(diff / 86400000)).padStart(2, "0");
+      document.getElementById("cdHours").textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, "0");
+      document.getElementById("cdMins").textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, "0");
+      document.getElementById("cdSecs").textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2, "0");
+    }
+    tick();
+    setInterval(tick, 1000);
+  </script>
+</body>
+</html>

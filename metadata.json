@@ -1,0 +1,6 @@
+{
+  "name": "Thiệp mời kỷ yếu — Thiều Quỳnh Trang",
+  "description": "Thiệp mời chụp ảnh kỷ yếu phong cách Coquette của Thiều Quỳnh Trang tại THPT Quang Trung - Đống Đa, Hà Nội, kèm đếm ngược, hộp nhạc, xác nhận tham dự và lưu bút riêng tư.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
