@@ -1,3 +1,5 @@
+import portraitImage from '../assets/images/coquette_graduation_keepsake_1797051259866.jpg';
+
 export interface InvitationConfig {
   name: string;
   subtitle: string;
@@ -24,9 +26,7 @@ export const STORAGE_KEYS = {
 } as const;
 
 export const DEFAULT_IMAGES = {
-  portrait: '/src/assets/images/coquette_graduation_keepsake_1797051259866.jpg',
-  courtyard: '/src/assets/images/hanoi_school_courtyard_1797051278692.jpg',
-  stationery: '/src/assets/images/coquette_stationery_flatlay_1797051260540.jpg',
+  portrait: portraitImage,
 } as const;
 
 export function getDefaultEventDateISO(): string {
