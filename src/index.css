@@ -10,6 +10,7 @@
     margin: 0;
     padding: 0;
     min-height: 100vh;
+    overflow-x: hidden;
     font-family: var(--font-sans);
     color: #4a2434;
     background-color: #fff7fa;
@@ -20,6 +21,22 @@
       linear-gradient(-45deg, transparent 75%, rgba(255, 200, 220, 0.34) 75%);
     background-size: 36px 36px;
     background-position: 0 0, 0 18px, 18px -18px, -18px 0;
+  }
+
+  /* Hide scrollbars cleanly across all devices and browsers while keeping scroll functional */
+  html,
+  body,
+  * {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  html::-webkit-scrollbar,
+  body::-webkit-scrollbar,
+  *::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
   }
 }
 

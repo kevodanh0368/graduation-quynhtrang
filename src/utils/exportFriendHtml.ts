@@ -92,10 +92,12 @@ export async function downloadStandaloneFriendHtml(
       --border: rgba(217, 91, 140, 0.24);
       --shadow: 0 18px 45px rgba(184, 63, 111, 0.14);
     }
-    * { box-sizing: border-box; }
+    * { box-sizing: border-box; scrollbar-width: none; -ms-overflow-style: none; }
+    *::-webkit-scrollbar { display: none; width: 0; height: 0; }
     html, body {
       margin: 0;
       padding: 0;
+      overflow-x: hidden;
       font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
       color: var(--ink);
       background-color: var(--bg-cream);
@@ -109,10 +111,8 @@ export async function downloadStandaloneFriendHtml(
       min-height: 100vh;
     }
     .toolbar {
-      position: sticky; top: 0; z-index: 40;
       display: flex; flex-wrap: wrap; gap: 8px; justify-content: center;
-      padding: 10px 14px; background: rgba(255, 245, 249, 0.92);
-      backdrop-filter: blur(10px); border-bottom: 1px solid var(--border);
+      padding: 14px 14px 0;
     }
     .btn {
       appearance: none; border: 1px solid var(--border); background: #fff;
