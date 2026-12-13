@@ -21,7 +21,15 @@ const loginAttempts = new Map<string, { count: number; resetAt: number }>();
 
 function getSigningKey(): string {
   const fromEnv = process.env.SESSION_SECRET?.trim();
-  return fromEnv && fromEnv.length >= 16 ? fromEnv : fallbackSigningKey;
+  if (fromEnv && fromEnv.length >= 16) return fromEnv;
+  const adminPass = process.env.ADMIN_PASSWORD?.trim();
+  if (adminPass) {
+    return crypto
+      .createHmac('sha256', 'ky-yeu-admin-session-key-v1')
+      .update(adminPass)
+      .digest('hex');
+  }
+  return fallbackSigningKey;
 }
 
 function safeEqualStrings(a: string, b: string): boolean {

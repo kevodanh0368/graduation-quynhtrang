@@ -21,9 +21,19 @@ export function AdminLogin({
   useEffect(() => {
     let active = true;
     fetch('/api/admin/status')
-      .then((res) => res.json())
-      .then((data: { needsSetup?: boolean }) => {
+      .then(async (res) => {
+        const text = await res.text();
+        let data: { needsSetup?: boolean; error?: string } = {};
+        try {
+          data = JSON.parse(text) as { needsSetup?: boolean; error?: string };
+        } catch {
+          throw new Error(`HTTP ${res.status}`);
+        }
         if (!active) return;
+        if (!res.ok) {
+          setError(data.error || `Không thể kết nối máy chủ (${res.status}).`);
+          return;
+        }
         setNeedsSetup(Boolean(data.needsSetup));
       })
       .catch(() => {
@@ -57,15 +67,22 @@ export function AdminLogin({
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ username: trimmedUser, password }),
       });
-      const data = (await res.json()) as {
-        token?: string;
-        username?: string;
-        error?: string;
-      };
+      const text = await res.text();
+      let data: { token?: string; username?: string; error?: string } = {};
+      try {
+        data = JSON.parse(text) as {
+          token?: string;
+          username?: string;
+          error?: string;
+        };
+      } catch {
+        setError(`Máy chủ phản hồi không hợp lệ (${res.status}).`);
+        return;
+      }
 
       if (!res.ok || !data.token || !data.username) {
-        if (res.status === 409 && needsSetup) {
-          setNeedsSetup(false);
+        if (res.status === 409) {
+          setNeedsSetup(!needsSetup);
         }
         setError(data.error || 'Đăng nhập thất bại, vui lòng thử lại.');
         return;
